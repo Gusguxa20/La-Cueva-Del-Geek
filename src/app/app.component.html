@@ -1,0 +1,41 @@
+<div class="app-container">
+  <header>
+    <h1>My Wishlist</h1>
+    
+  </header>
+
+  <section class="card-section">
+    <h2>Catálogo</h2>
+    <div class="grid">
+      @for (item of products(); track item.id) {
+        <div class="product-card">
+          <span class="emoji">{{ item.emoji }}</span>
+          <div class="info">
+            <strong>{{ item.name }}</strong>
+            <span>${{ item.price }}</span>
+          </div>
+          <button (click)="add(item)">Añadir</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="wishlist-section">
+    <h2>Mi Lista</h2>
+    @if (wishlist().length === 0) {
+      <div class="empty-state">No hay deseos aún... 🕸️</div>
+    } @else {
+      <ul class="list">
+        @for (item of wishlist(); track item.id) {
+          <li>
+            <span>{{ item.name }} (${{ item.price }})</span>
+            <button class="btn-remove" (click)="remove(item.id)">✕</button>
+          </li>
+        }
+      </ul>
+      <div class="total-box">
+        <h3>Total: ${{ total() }}</h3>
+      </div>
+    }
+  </section>
+</div>

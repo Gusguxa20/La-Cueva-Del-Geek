@@ -1,15 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { WishlistService, Product } from './wishlist.service';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  template: `
-    <h1>Welcome to {{title}}!</h1>
-
-    
-  `,
+  standalone: true,
+  imports: [], // No necesitamos CommonModule gracias al nuevo Control Flow
+  templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'mi-wishlist';
+  private wishlistService = inject(WishlistService);
+
+  products = this.wishlistService.allProducts;
+  wishlist = this.wishlistService.wishlist;
+  total = this.wishlistService.totalPrice;
+
+  add(item: Product) {
+    this.wishlistService.addToWishlist(item);
+  }
+
+  remove(id: number) {
+    this.wishlistService.removeItem(id);
+  }
 }
