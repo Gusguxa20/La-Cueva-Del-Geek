@@ -57,3 +57,8 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Dificultades al cambiar de la sintaxis vieja a la nueva
+
+**Reactividad con Signals**. 
+Adaptarme a utilizar `computed()` para derivar estados automáticamente como el cálculo del total, en lugar de recalcular variables manualmente dentro de los métodos de forma "tradicional", requirió reestructurar la forma en la que pienso  y veo el flujo de datos en la aplicación.

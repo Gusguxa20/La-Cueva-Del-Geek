@@ -1,40 +1,52 @@
 <div class="app-container">
   <header>
-    <h1>My Wishlist</h1>
-    
+    <h1>La Cueva del Geek 👾</h1>
   </header>
 
   <section class="card-section">
-    <h2>Catálogo</h2>
+    <h2>Productos en venta</h2>
     <div class="grid">
       @for (item of products(); track item.id) {
-        <div class="product-card">
+        <div class="product-card" [class.selected]="isSelected(item)">
           <span class="emoji">{{ item.emoji }}</span>
           <div class="info">
             <strong>{{ item.name }}</strong>
             <span>${{ item.price }}</span>
           </div>
-          <button (click)="add(item)">Añadir</button>
+          <button class="heart-btn" (click)="toggleSelection(item)" [title]="isSelected(item) ? 'Quitar' : 'Lo quiero'">
+            @if (isSelected(item)) {
+              ❤️
+            } @else {
+              🤍
+            }
+          </button>
         </div>
       }
     </div>
   </section>
 
   <section class="wishlist-section">
-    <h2>Mi Lista</h2>
+    <div class="wishlist-header">
+      <h2>My wishlist</h2>
+      <div class="total-badge">Total: ${{ total() }}</div>
+    </div>
+
     @if (wishlist().length === 0) {
-      <div class="empty-state">No hay deseos aún... 🕸️</div>
+      <div class="empty-state">Tu inventario está vacío... 🕸️</div>
     } @else {
-      <ul class="list">
+      <div class="grid">
         @for (item of wishlist(); track item.id) {
-          <li>
-            <span>{{ item.name }} (${{ item.price }})</span>
-            <button class="btn-remove" (click)="remove(item.id)">✕</button>
-          </li>
+          <div class="product-card selected">
+            <span class="emoji">{{ item.emoji }}</span>
+            <div class="info">
+              <strong>{{ item.name }}</strong>
+              <span>${{ item.price }}</span>
+            </div>
+            <button class="heart-btn" (click)="remove(item.id)">
+              ❤️
+            </button>
+          </div>
         }
-      </ul>
-      <div class="total-box">
-        <h3>Total: ${{ total() }}</h3>
       </div>
     }
   </section>
